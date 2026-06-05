@@ -1,0 +1,141 @@
+{
+  "info": {
+    "name": "Restaurant API",
+    "_postman_id": "restaurant-api-collection",
+    "description": "Fullstack Developer Assessment – Python FastAPI\n\nSet the `base_url` and `api_key` variables before running.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000", "type": "string" },
+    { "key": "api_key",  "value": "change-me-secret",      "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health",
+        "description": "Verify the API is running. No auth required."
+      }
+    },
+    {
+      "name": "List Orders (page 1)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "X-API-Key", "value": "{{api_key}}" }],
+        "url": {
+          "raw": "{{base_url}}/api/orders?page=1&per_page=20",
+          "host": ["{{base_url}}"],
+          "path": ["api", "orders"],
+          "query": [
+            { "key": "page",     "value": "1"  },
+            { "key": "per_page", "value": "20" }
+          ]
+        },
+        "description": "Paginated list of all orders with payment summary."
+      }
+    },
+    {
+      "name": "List Orders – filter by status",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "X-API-Key", "value": "{{api_key}}" }],
+        "url": {
+          "raw": "{{base_url}}/api/orders?order_status=Completed",
+          "host": ["{{base_url}}"],
+          "path": ["api", "orders"],
+          "query": [
+            { "key": "order_status", "value": "Completed" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "List Orders – filter by date range",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "X-API-Key", "value": "{{api_key}}" }],
+        "url": {
+          "raw": "{{base_url}}/api/orders?date_from=2025-10-01&date_to=2025-10-03",
+          "host": ["{{base_url}}"],
+          "path": ["api", "orders"],
+          "query": [
+            { "key": "date_from", "value": "2025-10-01" },
+            { "key": "date_to",   "value": "2025-10-03" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Order Detail – Order 10",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "X-API-Key", "value": "{{api_key}}" }],
+        "url": "{{base_url}}/api/orders/10",
+        "description": "Full detail for Order 10: 3 items, 1 Card payment."
+      }
+    },
+    {
+      "name": "Order Detail – Order 11 (split Cash+Card)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "X-API-Key", "value": "{{api_key}}" }],
+        "url": "{{base_url}}/api/orders/11",
+        "description": "Order 11 has 6 line items and 2 payment rows (Cash £10 + Card £11.25)."
+      }
+    },
+    {
+      "name": "Order Detail – Order 12 (tip + discount)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "X-API-Key", "value": "{{api_key}}" }],
+        "url": "{{base_url}}/api/orders/12",
+        "description": "Order 12 has £3 tip and £4 discount."
+      }
+    },
+    {
+      "name": "Order Detail – Order 14 (price inconsistency)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "X-API-Key", "value": "{{api_key}}" }],
+        "url": "{{base_url}}/api/orders/14",
+        "description": "Order 14 – Item1/Large appears twice at slightly different prices (data finding)."
+      }
+    },
+    {
+      "name": "Order Detail – Order 15 (Refunded)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "X-API-Key", "value": "{{api_key}}" }],
+        "url": "{{base_url}}/api/orders/15",
+        "description": "Payment 107 is Refunded status."
+      }
+    },
+    {
+      "name": "Full Menu",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "X-API-Key", "value": "{{api_key}}" }],
+        "url": "{{base_url}}/api/menu",
+        "description": "Full menu tree: menus → categories → items → prices."
+      }
+    },
+    {
+      "name": "401 – Missing API Key",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/orders",
+        "description": "Should return 401 Unauthorized (no X-API-Key header)."
+      }
+    },
+    {
+      "name": "404 – Order Not Found",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "X-API-Key", "value": "{{api_key}}" }],
+        "url": "{{base_url}}/api/orders/9999",
+        "description": "Should return 404 Not Found."
+      }
+    }
+  ]
+}
